@@ -1,13 +1,81 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
+}
+
+model User {
+  id           String     @id @default(cuid())
+  phone        String     @unique
+  passwordHash String
+  points       Int        @default(0)
+  role         String     @default("user")
+  createdAt    DateTime   @default(now())
+  orders       Order[]
+  purchases    Purchase[]
+}
+
+model Actress {
+  id        String   @id @default(cuid())
+  name      String
+  avatar    String   @default("")
+  bio       String   @default("")
+  tags      String   @default("[]")
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  videos    Video[]
+}
+
+model Video {
+  id        String     @id @default(cuid())
+  title     String
+  cover     String
+  points    Int
+  duration  String     @default("")
+  tags      String     @default("[]")
+  panUrl    String     @default("")
+  panCode   String     @default("")
+  active    Boolean    @default(true)
+  actressId String
+  actress   Actress    @relation(fields: [actressId], references: [id])
+  sortOrder Int        @default(0)
+  createdAt DateTime   @default(now())
+  purchases Purchase[]
+}
+
+model RechargePlan {
+  id          String  @id @default(cuid())
+  name        String
+  amountCents Int
+  points      Int
+  sortOrder   Int     @default(0)
+  active      Boolean @default(true)
+}
+
+model Order {
+  id          String     @id @default(cuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id])
+  type        String
+  amountCents Int
+  tradeNo     String     @unique
+  status      String     @default("pending")
+  createdAt   DateTime   @default(now())
+  purchases   Purchase[]
+}
+
+model Purchase {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  videoId     String
+  video       Video    @relation(fields: [videoId], references: [id])
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id])
+  pointsSpent Int
+  createdAt   DateTime @default(now())
 }
