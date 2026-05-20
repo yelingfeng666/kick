@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Providers } from "@/components/providers";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,8 +29,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} dark`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-brand-dark text-gray-200">
-        {children}
+      <body className="min-h-screen bg-brand-dark text-gray-200 flex flex-col">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

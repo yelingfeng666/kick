@@ -64,6 +64,7 @@ model Order {
   amountCents Int
   tradeNo     String     @unique
   status      String     @default("pending")
+  screenshot  String     @default("")
   createdAt   DateTime   @default(now())
   purchases   Purchase[]
 }

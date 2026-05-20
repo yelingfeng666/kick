@@ -1,7 +1,6 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
-import { db } from "./db";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   pages: { signIn: "/login" },
@@ -47,6 +46,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           password: string;
         };
         if (!phone || !password) return null;
+
+        const { db } = await import("./db");
 
         const user = await db.user.findUnique({ where: { phone } });
         if (!user) return null;

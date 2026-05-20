@@ -17,7 +17,7 @@ export function VideoCard({ id, title, cover, points, duration, isHot, isNew }: 
       <div className="relative aspect-[3/4] bg-brand-card rounded overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={cover || "/placeholder-cover.jpg"}
+          src={cover || "/placeholder-cover.svg"}
           alt={title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
